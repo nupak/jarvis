@@ -1,0 +1,11 @@
+services:
+  jarvis:
+    build: ..
+    restart: unless-stopped
+    ports:
+      - "${JARVIS_PORT:-18765}:8765"
+    environment:
+      HA_TOKEN: ${HA_TOKEN:-}
+      JARVIS_HOOK_TOKEN: ${JARVIS_HOOK_TOKEN:-}
+    volumes:
+      - ./config.toml:/app/config.toml:ro

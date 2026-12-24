@@ -1,0 +1,19 @@
+    # токен: export HA_TOKEN=...  (Профиль HA -> Long-lived access token)
+# токен хука (необязательно): export JARVIS_HOOK_TOKEN=...
+allow = ["light", "switch", "climate", "cover", "media_player", "scene", "fan"]
+
+[ha]
+url = "http://homeassistant.local:8123"
+
+[hook]
+host = "127.0.0.1"
+port = 8765
+
+# Модуль = любая команда (локальная или curl на удалённый сервис, на любом языке).
+[modules]
+# stt: печатает распознанную фразу в stdout
+stt = "python3 my_stt.py"
+# llm: stdin {"text","entities"} -> stdout {"say":"...","actions":[{"service":"light.turn_on","data":{"entity_id":"light.kitchen"}}]}
+llm = "python3 my_llm.py"
+# tts: читает текст из stdin
+tts = "say"

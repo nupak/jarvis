@@ -1,0 +1,25 @@
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
+CLAUDE.local.md
+.claude/settings.local.json
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+*.local.yml
+# модели, записи и история дома в git не попадают
+models/
+*.wav
+*.db
+*.sqlite3
+/config.toml

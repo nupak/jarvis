@@ -1,0 +1,27 @@
+# Локальные движки. Микрофон и динамик остаются на хосте (main.py).
+name: jarvis
+services:
+  ollama:
+    image: ollama/ollama
+    ports: ["127.0.0.1:11435:11434"] # 11434 занят, если на Mac стоит своя Ollama
+    volumes: ["ollama:/root/.ollama"]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 3s
+  ollama-pull:
+    image: ollama/ollama
+    environment:
+      OLLAMA_HOST: ollama:11434
+    command: ["pull", "${OLLAMA_MODEL:-llama3.2:3b}"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+  whisper:
+    build: deploy/engines/whisper
+    ports: ["127.0.0.1:8080:8080"]
+  piper:
+    build: deploy/engines/piper
+    ports: ["127.0.0.1:5001:5000"] # 5000 на macOS занят AirPlay
+
+volumes:
+  ollama:

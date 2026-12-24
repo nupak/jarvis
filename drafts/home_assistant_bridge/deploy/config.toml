@@ -1,0 +1,7 @@
+# Конфиг для контейнера. Токены сюда не писать, они в deploy/.env
+[ha]
+url = "http://homeassistant.local:8123"
+
+[hook]
+host = "0.0.0.0"
+port = 8765
