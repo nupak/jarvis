@@ -24,6 +24,22 @@ LOCAL=1 uv run main.py
 
 Docker на Mac не использует GPU. Если своя Ollama быстрее: `OLLAMA_URL=http://127.0.0.1:11434`.
 
+## Как это будет работать с Home Assistant
+
+План, интеграция ещё не сделана.
+
+```mermaid
+flowchart TD
+    S[Колонка] -->|голос| HA[Home Assistant]
+    HA <-->|звук / текст| STT[STT]
+    HA --> Q{Шаблон подошёл?}
+    Q -->|да| A[Действие в доме и текст ответа]
+    Q -->|нет| LLM[LLM: действие или текст]
+    LLM --> A
+    A --> TTS[TTS: текст в звук]
+    TTS -->|звук через HA| S
+```
+
 ## Черновики
 
 [drafts/home_assistant_bridge](drafts/home_assistant_bridge/) — мост к Home Assistant с Docker и деплоем.
